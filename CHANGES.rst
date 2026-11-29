@@ -1,6 +1,12 @@
 Changelog
 =========
 
+2.5.2 (2026-11-29)
+------------------
+- Added support for Python 3.16
+- Switched to ABI3-compatible wheel builds by using the stable CPython ABI.
+- Setup updates, fixes and improvements.
+
 2.5.1 (2026-10-05)
 ------------------
 - Full support for Python 3.15

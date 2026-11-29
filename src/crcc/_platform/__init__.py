@@ -3,9 +3,11 @@
 # Copyright (c) 1994 Adam Karpierz
 # SPDX-License-Identifier: Zlib
 
+from __future__ import annotations
+
 __all__ = (
-    'is_windows', 'is_linux', 'is_macos',
-    'DLL_PATH', 'DLL', 'dlclose', 'CFUNC',
+    "is_windows", "is_linux", "is_macos",
+    "DLL_PATH", "DLL", "dlclose", "CFUNC",
 )
 
 from utlx.platform import *

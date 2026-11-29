@@ -3,17 +3,16 @@
 # Copyright (c) 1994 Adam Karpierz
 # SPDX-License-Identifier: Zlib
 
+from __future__ import annotations
+
 from typing import Any
 import ctypes
-import sysconfig
 from pathlib import Path
 
-__all__ = ('DLL_PATH', 'DLL', 'dlclose', 'CFUNC')
+__all__ = ("DLL_PATH", "DLL", "dlclose", "CFUNC")
 
 here = Path(__file__).resolve().parent
-dll_suff = sysconfig.get_config_var("EXT_SUFFIX") or ".pyd"
-
-DLL_PATH = here/("crc" + dll_suff)
+DLL_PATH = here/"crc.pyd"
 
 from ctypes import WinDLL as _DLL
 try:
