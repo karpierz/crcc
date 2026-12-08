@@ -3,11 +3,11 @@
 
 [build-system]
 build-backend = "setuptools.build_meta"
-requires = [ "setuptools>=81.0.0", "packaging>=26.3.0" ]
+requires = [ "setuptools>=81.0.0", "packaging>=26.4.0" ]
 
 [project]
 name = "crcc"
-version = "2.5.1"
+version = "2.5.3"
 description = "C and Python CRC calculations module."
 keywords = [ "crcc", "crc" ]
 license = "Zlib"
@@ -39,6 +39,7 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
+  "Programming Language :: Python :: 3.16",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
   "Programming Language :: Python :: Implementation :: GraalPy",
@@ -59,7 +60,7 @@ dependencies = [
 
 [dependency-groups]
 base = [
-  "pip>=26.2.1; platform_python_implementation!='GraalVM'",
+  "pip>=26.3.0; platform_python_implementation!='GraalVM'",
   "pip>=26.1.2; platform_python_implementation=='GraalVM' and python_version~='3.13.0'",
   "pip>=24.3.1; platform_python_implementation=='GraalVM' and python_version~='3.12.0'",
   "setuptools>=81.0.0",
@@ -71,9 +72,9 @@ test = [
 ]
 coverage = [
   { include-group = "test" },
-  "coverage>=7.16.2",
+  "coverage>=7.18.0",
   "covdefaults>=2.3.0",
-  "diff-cover>=10.6.0",
+  "diff-cover>=12.0.0",
 ]
 docs = [
   { include-group = "base" },
@@ -90,35 +91,31 @@ docs = [
   "restructuredtext-lint>=2.0.2",
   "nbsphinx>=0.9.8",
 ]
-build-py = [
-  { include-group = "test" },
-  "build>=1.6.1",
-  "pyc-wheel>=2.5.0",
-]
 build = [
   { include-group = "test" },
   "check-manifest>=0.51",
   "build>=1.6.1",
   "twine>=7.0.0",
+  "pyc-wheel>=2.5.0",
 ]
 publish = [
   "twine>=7.0.0",
 ]
-typing = [
-  { include-group = "base" },
-  "mypy>=2.4.0",
-  "mypy-extensions>=1.1.0",
-  "types-setuptools>=81.0.0.20260209",
-]
 lint = [
   { include-group = "test" },
-  "flake8>=7.4.1",
+  "flake8>=7.5.0",
   "flake8-in-file-ignores>=0.3.0",
   "flake8-pyproject>=1.2.4",
   "flake8-docstrings>=1.7.0",
   "pep8-naming>=0.15.1",
-  "flake8-builtins>=3.1.0",
-  "flake8-deprecated>=2.3.0",
+  "flake8-builtins>=3.2.0",
+  "flake8-deprecated>=2.4.0",
+]
+typing = [
+  { include-group = "base" },
+  "mypy>=2.4.1",
+  "mypy-extensions>=1.2.0",
+  "types-setuptools>=81.0.0.20260209",
 ]
 
 [tool.setuptools]
@@ -130,7 +127,7 @@ packages.find.namespaces = false
 packages.find.where = [ "src" ]
 package-dir."" = "src"
 # package-dir."crcc.tests" = "tests"
-package-data.crcc = [
+package-data."crcc" = [
 ]
 exclude-package-data."*" = [
   "*.c",   "*.h",
@@ -138,7 +135,7 @@ exclude-package-data."*" = [
   "*.cxx", "*.hxx",
   "*.pyx", "*.pxd",
 ]
-exclude-package-data.crcc = [
+exclude-package-data."crcc" = [
   "*.def",
 ]
 

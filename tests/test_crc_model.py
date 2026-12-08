@@ -7,7 +7,6 @@ import sys
 import itertools
 
 import crcc as crc
-from utlx.platform import is_windows
 
 
 class CrcTestCase(unittest.TestCase):
@@ -36,18 +35,30 @@ class CrcTestCase(unittest.TestCase):
             if crc_model.width == 0: break
             self.crc_model_names.append(crc_model.name.decode())
 
-    @unittest.skipUnless(is_windows, "Windows-only test")
     def test_dll_nonexistent(self):
-        with mock.patch("sysconfig.get_config_var",
-                        return_value=".nonexistent"), \
-             self.assertRaises(ImportError) as exc:
-            sys.modules.pop("crcc._platform.windows", None)
-            sys.modules.pop("crcc._platform", None)
-            import crcc._platform
-        sys.modules.pop("crcc._platform.windows", None)
-        sys.modules.pop("crcc._platform", None)
+        from pathlib import Path
+        real_exists=Path.exists
+
+        def fake_exists(path):
+            return False if path.name == "crc.pyd" else real_exists(path)
+
+        self._clear_platform_modules()
+        try:
+            with mock.patch.object(Path, "exists", autospec=True,
+                                   side_effect=fake_exists), \
+                 self.assertRaises(ImportError) as exc:
+                import crcc._platform
+        finally:
+            self._clear_platform_modules()
         import crcc._platform
         self.assertIn("Shared library not found: ", str(exc.exception))
+
+    def _clear_platform_modules(self):
+        for name in ("crcc._platform.windows",
+                     "crcc._platform.linux",
+                     "crcc._platform.macos",
+                     "crcc._platform"):
+            sys.modules.pop(name, None)
 
     def test_predefined_models(self):
         """Test of predefined CRC models"""

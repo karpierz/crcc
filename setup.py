@@ -33,6 +33,8 @@ ext_modules = [
     Extension(
         name="crcc._platform.crc",
         language="c",
+        define_macros=[("Py_LIMITED_API", "0x030B0000")],
+        py_limited_api=True,
         sources=["src/crc.c/crc.c",
                  "src/crc.c/crc_table.c",
                  "src/crc.c/crc_update.c",
@@ -46,7 +48,6 @@ ext_modules = [
     ),
 ]
 
-setup(
-    ext_modules = ext_modules,
-    cmdclass = dict(build_ext=BuildExt),
-)
+setup(ext_modules=ext_modules,
+      cmdclass=dict(build_ext=BuildExt),
+      options={"bdist_wheel": {"py_limited_api": "cp311"}})

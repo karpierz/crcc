@@ -3,6 +3,8 @@
 
 """Public Python API of CRC package."""
 
+from __future__ import annotations
+
 import ctypes as ct
 
 from ._platform import CFUNC
